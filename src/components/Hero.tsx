@@ -16,8 +16,8 @@ function Portrait({ mono }: { mono?: boolean }) {
   return (
     <img
       className="hero-photo"
-      src={`/images/${src}-1200.webp`}
-      srcSet={`/images/${src}-720.webp 720w, /images/${src}-1200.webp 1200w`}
+    src={`${import.meta.env.BASE_URL}images/${src}-1200.webp`}
+srcSet={`${import.meta.env.BASE_URL}images/${src}-720.webp 720w, ${import.meta.env.BASE_URL}images/${src}-1200.webp 1200w`}
       sizes="(max-width: 860px) 92vw, 46vw"
       width={1200}
       height={1600}

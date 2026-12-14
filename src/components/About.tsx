@@ -23,11 +23,10 @@ const PRINCIPLES = [
 ]
 
 const PLATES = [
-  { src: '/images/detail-face.webp', w: 360, h: 384, fig: 'Plate A', cap: 'Rajkot, Gujarat' },
-  { src: '/images/detail-watch.webp', w: 264, h: 208, fig: 'Plate B', cap: 'Real-time, on the wrist' },
-  { src: '/images/detail-eagle.webp', w: 204, h: 224, fig: 'Plate C', cap: 'Detail, embroidered eagle' },
+  { src: `${import.meta.env.BASE_URL}images/detail-face.webp`, w: 360, h: 384, fig: 'Plate A', cap: 'Rajkot, Gujarat' },
+  { src: `${import.meta.env.BASE_URL}images/detail-watch.webp`, w: 264, h: 208, fig: 'Plate B', cap: 'Real-time, on the wrist' },
+  { src: `${import.meta.env.BASE_URL}images/detail-eagle.webp`, w: 204, h: 224, fig: 'Plate C', cap: 'Detail, embroidered eagle' },
 ]
-
 export function About() {
   const ref = useRef<HTMLElement>(null)
 

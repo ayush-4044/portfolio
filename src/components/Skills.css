@@ -1,0 +1,140 @@
+.skills {
+  background: linear-gradient(to bottom, var(--ink), var(--ink-2));
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.skills-aside {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+
+.skills-aside-lede {
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.12;
+  font-style: italic;
+}
+
+.skills-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.skills-legend-swatch {
+  width: 28px;
+  height: 2px;
+  background: var(--yellow);
+}
+
+.skills-stack {
+  position: relative;
+  padding-left: 44px;
+}
+
+.skills-signal {
+  position: absolute;
+  left: 10px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--rule);
+}
+
+.skills-signal-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--yellow);
+  transform-origin: bottom;
+}
+
+.skills-layer {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 24px 40px;
+  padding: 30px 0 34px;
+  border-top: 1px solid var(--rule);
+}
+
+.skills-layer:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.skills-node {
+  position: absolute;
+  left: -40px;
+  top: 36px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--yellow);
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+.skills-layer-no {
+  color: var(--red);
+}
+
+.skills-layer h3 {
+  margin: 8px 0 6px;
+  font-weight: 800;
+  font-stretch: 70%;
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.skills-layer-title {
+  display: block;
+}
+
+.skills-note {
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ivory-dim);
+}
+
+.skills-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0;
+  padding-top: 8px;
+}
+
+.skills-items li {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.skills-items li:not(:last-child)::after {
+  content: '/';
+  margin: 0 10px;
+  color: var(--ivory-faint);
+}
+
+@media (max-width: 860px) {
+  .skills-grid,
+  .skills-layer {
+    grid-template-columns: 1fr;
+  }
+  .skills-aside {
+    position: static;
+  }
+  .skills-stack {
+    padding-left: 34px;
+  }
+  .skills-node {
+    left: -31px;
+  }
+  .skills-signal {
+    left: 6px;
+  }
+}

@@ -1,0 +1,132 @@
+.record {
+  background: var(--ink-2);
+}
+
+.rec-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: clamp(72px, 9vw, 130px);
+}
+
+.rec-figure {
+  padding: 0 24px 0 0;
+}
+
+.rec-figure + .rec-figure {
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+}
+
+.rec-figure-no {
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(110px, 14vw, 220px);
+  line-height: 0.82;
+  color: var(--yellow);
+}
+
+.rec-figure:nth-child(2) .rec-figure-no {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ivory);
+}
+
+.rec-figure:nth-child(3) .rec-figure-no {
+  color: var(--red);
+}
+
+.rec-figure p:not(.caption) {
+  margin: 14px 0 6px;
+  font-family: var(--f-serif);
+  font-size: 22px;
+  line-height: 1.2;
+  max-width: 14em;
+}
+
+.rec-role {
+  padding-bottom: 40px;
+}
+
+.rec-role-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 5fr);
+  gap: 24px 40px;
+  padding-top: 28px;
+}
+
+.rec-period {
+  color: var(--yellow);
+}
+
+.rec-title {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.rec-org {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ivory-dim);
+}
+
+.rec-points li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 10px;
+  color: var(--ivory-dim);
+}
+
+.rec-points li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+}
+
+.rec-edu {
+  margin-top: clamp(56px, 7vw, 100px);
+}
+
+.rec-edu-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rec-edu li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 4fr) auto;
+  align-items: baseline;
+  gap: 8px 40px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rec-edu-degree {
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.rec-edu-school {
+  color: var(--ivory-dim);
+}
+
+.rec-edu-score {
+  color: var(--yellow);
+}
+
+@media (max-width: 860px) {
+  .rec-figures,
+  .rec-role-grid,
+  .rec-edu li {
+    grid-template-columns: 1fr;
+  }
+  .rec-figure,
+  .rec-figure + .rec-figure {
+    padding: 24px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+}

@@ -1,0 +1,69 @@
+.fl {
+  --fl-x: 60%;
+  --fl-y: 40%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.fl-base,
+.fl-reveal,
+.fl-glow,
+.fl-front {
+  position: absolute;
+  inset: 0;
+}
+
+.fl-base {
+  z-index: 0;
+}
+
+/* The reveal layer is real content; the mask decides which part of it exists. */
+.fl-reveal {
+  z-index: 1;
+  pointer-events: none;
+  --fl-mask: radial-gradient(
+    circle var(--fl-r) at var(--fl-x) var(--fl-y),
+    #000 0%,
+    #000 var(--fl-core),
+    rgb(0 0 0 / 0.42) var(--fl-mid),
+    rgb(0 0 0 / 0.08) 88%,
+    transparent 100%
+  );
+  -webkit-mask-image: var(--fl-mask);
+  mask-image: var(--fl-mask);
+}
+
+/* Warm halo: brightest at the centre, wider than the mask for ambient spill. */
+.fl-glow {
+  z-index: 2;
+  pointer-events: none;
+  opacity: var(--fl-glow);
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    circle calc(var(--fl-r) * 1.6) at var(--fl-x) var(--fl-y),
+    rgb(255 236 190 / 0.9) 0%,
+    rgb(255 214 140 / 0.35) 22%,
+    rgb(255 200 120 / 0.08) 48%,
+    transparent 70%
+  );
+  transition: opacity 0.6s ease;
+}
+
+.fl[data-fl-active='false'] .fl-glow {
+  opacity: calc(var(--fl-glow) * 0.6);
+}
+
+.fl[data-fl-power='low'] .fl-glow {
+  display: none;
+}
+
+.fl-front {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fl-front :is(a, button, [tabindex]) {
+  pointer-events: auto;
+}

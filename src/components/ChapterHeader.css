@@ -1,0 +1,48 @@
+.ch {
+  margin-bottom: clamp(48px, 7vw, 96px);
+}
+
+.ch-row {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 3vw, 40px);
+  padding-top: 18px;
+}
+
+.ch-no {
+  display: block;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(90px, 13vw, 200px);
+  line-height: 0.78;
+}
+
+.ch-kicker {
+  margin-bottom: 10px;
+  color: var(--yellow);
+}
+
+.ch-title {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(40px, 6vw, 92px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.ch--light {
+  color: var(--paper-ink);
+}
+
+.ch--light .rule {
+  background: rgb(18 17 16 / 0.2);
+}
+
+.ch--light .outline {
+  -webkit-text-stroke-color: var(--paper-ink);
+}
+
+.ch--light .ch-kicker {
+  color: #8a6400;
+}

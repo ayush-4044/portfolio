@@ -1,0 +1,44 @@
+.foot {
+  padding: 72px 0 32px;
+  background: var(--ink);
+  border-top: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.foot-name {
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(52px, 12.5vw, 210px);
+  line-height: 0.82;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+
+.foot-links a {
+  display: inline-block;
+  padding: 6px 0;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.foot-links a:hover {
+  border-bottom-color: var(--yellow);
+}
